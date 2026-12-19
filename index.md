@@ -2,24 +2,32 @@
 layout: default
 title: Home
 ---
+# {{ site.title }}
 
-# Hi! I'm Bashir
-I build data warehouses, automated ELT pipelines, and public health analytics solutions.
+{{ site.tagline }}
 
----
+I am at the start of a data engineering career. This site documents what I build, what broke, and how I fixed it. Each project shows its real status.
 
-## Featured Projects
+## Projects
 
-### [Malaria Data Warehouse (2020–2024)](https://github.io)
-An on-premise ELT and dimensional-warehouse engineering case study built with Python, SQL Server, SSAS, and Power BI to analyze DHIS2 malaria records.
-* **Tech Stack:** Python, T-SQL, SQL Server Agent, SCD Type 2, Power BI
-* [View Live Case Study](https://github.io) | [View Source Code](https://github.com)
+{% assign projects = site.projects | sort: "order" %}
+<ul class="ledger">
+{% for p in projects %}
+  <li>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <span class="st st-{{ p.status | slugify }}">{{ p.status }}</span>
+    <p>{{ p.summary }}</p>
+    <span class="stack">{{ p.stack | join: ", " }}</span>
+  </li>
+{% endfor %}
+</ul>
 
----
+{% if site.posts.size > 0 %}
+## Writing
 
-## Experience & Skills
-* **Data Engineering:** Dimensional Modelling (Star Schema), SCD Type 2, Idempotent ELT, T-SQL
-* **Analytics & BI:** Power BI, SQL Server Analysis Services (SSAS), DAX, Python
-
-## Connect
-[GitHub](https://github.com) | [LinkedIn](#) | [Email](mailto:your-email@example.com)
+<ul class="ledger">
+{% for post in site.posts limit: 5 %}
+  <li><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><span class="stack">{{ post.date | date: "%-d %B %Y" }}</span></li>
+{% endfor %}
+</ul>
+{% endif %}
