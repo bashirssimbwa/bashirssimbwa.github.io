@@ -3,5 +3,5 @@ _site/
 .sass-cache/
 vendor/
 
-ruby4_patch.rb
+
 
