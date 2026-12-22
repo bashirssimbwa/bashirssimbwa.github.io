@@ -1,11 +1,12 @@
-# Edit these first. Everything else reads from here.
 title: Bashir Ssimbwa
 tagline: Data engineering and analytics engineering. Pipelines, warehouses and the checks that make data trustworthy.
 description: Portfolio and write-ups of data engineering projects by Bashir Ssimbwa.
 url: "https://bashirssimbwa.github.io"
+baseurl: ""
+timezone: Africa/Johannesburg
 github: bashirssimbwa
 linkedin: ssimbwabashir
-email: ""            # add your address to show an email link
+email: "bashir.ssimbwa@studmc.kiu.ac.ug"            # add your address to show an email link
 
 markdown: kramdown
 plugins:

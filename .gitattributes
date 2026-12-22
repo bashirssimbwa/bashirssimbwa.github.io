@@ -1,0 +1,13 @@
+
+# Detect text files automatically
+* text=auto
+
+# Keep source files consistently formatted
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.rb text eol=lf
